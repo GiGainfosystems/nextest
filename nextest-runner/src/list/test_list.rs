@@ -676,6 +676,7 @@ impl<'g> TestList<'g> {
         // ...
 
         list_output.lines().map(move |line| {
+            dbg!(line);
             line.strip_suffix(": test")
                 .or_else(|| line.strip_suffix(": benchmark"))
                 .ok_or_else(|| {
